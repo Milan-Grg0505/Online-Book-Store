@@ -1,0 +1,105 @@
+<?php
+
+include 'config.php';
+
+if(isset($_POST['submit'])){
+
+   $name = mysqli_real_escape_string($conn, $_POST['name']);
+   $email = mysqli_real_escape_string($conn, $_POST['email']);
+   $pass = mysqli_real_escape_string($conn, md5($_POST['password']));
+   $cpass = mysqli_real_escape_string($conn, md5($_POST['cpassword']));
+   $role =$_POST['role'];
+   //$user_type = $_POST['user_type'];
+   if(empty($name)){
+      $message[] = "Name is required";
+    }
+    elseif(empty($email)){
+      $message[] = "Email is required";
+    }elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+      $message[] = "Invalid email format";
+    }
+
+    elseif(empty($_POST['password'])){
+      $message[]="password is required";
+    }
+    elseif(strlen($_POST['password']) < 8){
+      $message[]= "password must be upto 8 characters";
+    }
+   else{
+
+   $select_users = mysqli_query($conn, "SELECT * FROM `users` WHERE email = '$email' AND password = '$pass'") or die('query failed');
+
+
+   if(mysqli_num_rows($select_users) > 0){
+      $message[] = 'user already exist!';
+   }else{
+      if($pass != $cpass){
+         $message[] = 'confirm password not matched!';
+      }else{
+         mysqli_query($conn, "INSERT INTO `users`(name, email, password, user_type) VALUES('$name', '$email', '$cpass', '$role')") or die('query failed');
+         $message[] = 'User added successfully!';
+         //header('location:login.php');
+      }
+   }
+
+   }
+}
+
+?>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+   <!-- font awesome cdn link  -->
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+  <?php include 'admin_sidebar.php'; ?>
+  <main>
+    <?php include 'admin_navbar.php'; ?>
+    
+    <section class="add-products">
+    
+
+  <form action="" method="post">
+    <h3>Add Users</h3>
+    <label for="username">Username:</label>
+    <input type="text" name="name" placeholder="enter your name" class="box">
+    <label for="username">Email:</label>
+    <input type="email" name="email" placeholder="enter your email" class="box">
+    <label for="password">Password:</label>
+    <input type="password" name="password" placeholder="enter your password" class="box">
+    <label for="cpassword">Confirm Password:</label>
+    <input type="password" name="cpassword" placeholder="confirm your password" class="box">
+
+    <label for="role"><span class="role">Role:</span></label>
+    <select name="role" class="select">
+      <option value="admin">Admin</option>
+      <option value="user">User</option>
+    </select>
+    <br>
+
+    <input type="submit" name="submit" value="Add Users" class="btn">
+ 
+  </form>
+
+
+
+   
+
+
+
+
+</section>
+  </main>
+
+</body>
+</html>

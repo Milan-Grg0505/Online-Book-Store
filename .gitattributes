@@ -1,0 +1,14 @@
+# Force LF line endings for code files
+*.php text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+
+# Binary files (do not change)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary

@@ -1,0 +1,25 @@
+# PHP / XAMPP / backend
+vendor/
+*.log
+*.cache
+*.env
+*.bak
+
+# Database dumps (optional)
+*.sql
+
+# Editor / IDE files
+.vscode/
+.idea/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Node modules if you ever use npm for frontend packages
+node_modules/
+
+# Build directories (if any frontend build)
+dist/
